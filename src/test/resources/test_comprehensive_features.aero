@@ -1,0 +1,16 @@
+-> ComprehensiveTest {
+    move to point (random[0, 100], random[0, 100])
+    ascend by 20 at speed 5
+    turn left by 45 at speed 3
+} -> AdvancedMode
+
+AdvancedMode {
+    move by 50 at speed 10
+    move to point (random[50, 150], random[50, 150])
+    turn right by 90 at speed 2
+    descend by 15 at speed 3
+} -> FinalMode
+
+FinalMode {
+    return to base
+}

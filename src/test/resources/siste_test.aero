@@ -1,0 +1,25 @@
+-> InitialMode {
+    ascend by 25 at speed 5
+    move to point (random[0, 100], random[0, 100])
+    turn left by 90 at speed 3
+} -> ExplorationMode
+
+ExplorationMode {
+    move by 50 at speed 10
+    move to point (random[50, 150], random[50, 150])
+    turn right by 180 at speed 2
+    ascend by 15 at speed 5
+    descend by 10 at speed 3
+} -> InvestigationMode
+
+InvestigationMode {
+    move to point (random[0, 200], random[0, 200])
+    turn left by 360 at speed 1
+    move by 100 at speed 10
+    ascend by 20 at speed 4
+    descend by 15 at speed 2
+} -> ReturnMode
+
+ReturnMode {
+    return to base
+}

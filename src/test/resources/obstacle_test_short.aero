@@ -1,0 +1,35 @@
+-> MissionControl {
+    on message [launch] -> TakeOff
+}
+
+TakeOff {
+    ascend by 5
+    move to point (10, 10)
+    on obstacle -> AvoidObstacle
+    on low battery -> EmergencyLanding
+} -> ScanArea
+
+ScanArea {
+    move to point (20, 20)
+    on obstacle -> AvoidObstacle
+    on low battery -> EmergencyLanding
+} -> EndMission
+
+AvoidObstacle {
+    turn left by 90
+    move by 5
+    turn right by 90
+    move by 5
+    turn right by 90
+    move by 5
+    turn left by 90
+    move by 5
+} -> ScanArea
+
+EndMission { 
+    return to base 
+}
+
+EmergencyLanding { 
+    descend to ground 
+}
